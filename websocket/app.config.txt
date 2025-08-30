@@ -1,0 +1,17 @@
+import {WEBSOCKET_CONFIG, WebsocketService} from './websocket';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+  ...
+    WebsocketService,
+    {
+      provide: WEBSOCKET_CONFIG,
+      useValue: {
+        url: 'ws://localhost:8080',
+        reconnectInterval: 5000,
+        reconnectAttempts: 10
+      }
+    },
+  ...
+  ]
+};
